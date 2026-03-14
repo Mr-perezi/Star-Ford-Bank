@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SF·Bank | Netflix</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* === identical base styles from dashboard === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f8fafc; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .btn { display: inline-block; background-color: #0a4b7a; color: white; padding: 10px 24px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: background-color 0.3s ease; border: none; cursor: pointer; font-size: 0.95rem; }
+        .btn:hover { background-color: #0e5f9e; }
+        .btn-outline { background-color: transparent; border: 2px solid #0a4b7a; color: #0a4b7a; }
+        .btn-outline:hover { background-color: #0a4b7a; color: white; }
+        .section-title { font-size: 2rem; color: #0a4b7a; margin-bottom: 1rem; text-align: center; }
+        header { background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+        .logo a { display: flex; align-items: center; gap: 8px; font-size: 2.2rem; font-weight: 700; text-decoration: none; background: linear-gradient(135deg, #1e3b5c, #2b5a8c); -webkit-background-clip: text; background-clip: text; color: transparent; transition: text-shadow 0.3s ease; }
+        .logo a:hover { text-shadow: 0 0 12px rgba(10,75,122,0.4); }
+        .star-icon { font-size: 2rem; color: #f5b342; filter: drop-shadow(0 0 4px #f0c15a); }
+        .nav-menu { display: flex; list-style: none; gap: 2rem; align-items: center; }
+        .nav-menu a { text-decoration: none; color: #333; font-weight: 500; transition: color 0.3s; }
+        .nav-menu a:hover, .nav-menu a.active { color: #0a4b7a; }
+        .nav-menu .btn { color: white; padding: 8px 20px; }
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: #0a4b7a; background: none; border: none; padding: 0 0.5rem; }
+        .hamburger:hover { color: #0e5f9e; }
+        .mobile-menu { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: white; box-shadow: 2px 0 15px rgba(0,0,0,0.1); transition: left 0.3s ease; z-index: 200; padding: 2rem 1.5rem; overflow-y: auto; }
+        .mobile-menu.open { left: 0; }
+        .mobile-menu .close-btn { text-align: right; font-size: 2rem; color: #7b8ba3; cursor: pointer; margin-bottom: 1.5rem; }
+        .mobile-menu .close-btn:hover { color: #0a1c2f; }
+        .mobile-menu ul { list-style: none; }
+        .mobile-menu li { margin-bottom: 1.2rem; }
+        .mobile-menu a { text-decoration: none; color: #1f3b5c; font-weight: 600; font-size: 1.2rem; display: block; padding: 0.5rem 0; border-bottom: 1px solid #eef2f6; }
+        .mobile-menu a:hover { color: #0a4b7a; }
+        .mobile-menu .user-row { display: flex; align-items: center; gap: 0.8rem; margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #eef2f6; }
+        .mobile-menu .user-row i { font-size: 1.8rem; color: #0a4b7a; }
+        .mobile-menu .user-row span { font-weight: 600; }
+        .mobile-menu .logout-btn { background: #e4eef9; color: #0a4b7a; text-align: center; padding: 0.8rem; border-radius: 40px; margin-top: 1rem; font-weight: 600; border: none; width: 100%; cursor: pointer; }
+        .menu-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 150; }
+        .menu-overlay.active { display: block; }
+        .dashboard { padding: 2rem 0 3rem; }
+        .balance-card { background: white; border-radius: 24px; padding: 1.8rem 2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.02); border: 1px solid #eef2f6; margin-bottom: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+        .balance-info h2 { font-size: 1rem; font-weight: 500; color: #5e6f88; letter-spacing: 0.3px; margin-bottom: 0.3rem; }
+        .balance-amount { font-size: 2.8rem; font-weight: 700; color: #0a1c2f; display: flex; align-items: center; gap: 0.5rem; }
+        .balance-amount span { font-size: 2rem; color: #2c4b74; }
+        .arrow-icon { font-size: 1.8rem; color: #839ab7; cursor: default; }
+        .add-money-btn { background: #e4eef9; color: #0a4b7a; padding: 0.9rem 2.2rem; border-radius: 40px; font-weight: 600; border: none; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; transition: all 0.2s; cursor: pointer; }
+        .add-money-btn i { font-size: 1.2rem; }
+        .add-money-btn:hover { background: #cde1f2; }
+        #toggle-balance { cursor: pointer; transition: opacity 0.2s; }
+        #toggle-balance:hover { opacity: 0.8; }
+        .history-header { display: flex; justify-content: space-between; align-items: baseline; margin: 1.5rem 0 1rem; }
+        .history-header h3 { font-size: 1.4rem; font-weight: 600; color: #0a2b44; }
+        .history-header a { color: #0a4b7a; font-size: 0.95rem; font-weight: 500; text-decoration: none; }
+        .transaction-list { background: white; border-radius: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.02); border: 1px solid #edf2f7; overflow: hidden; margin-bottom: 2.2rem; }
+        .transaction-item { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.5rem; border-bottom: 1px solid #f0f4fa; }
+        .transaction-item:last-child { border-bottom: none; }
+        .transaction-desc { display: flex; flex-direction: column; }
+        .transaction-title { font-weight: 600; color: #1e2f40; }
+        .transaction-meta { font-size: 0.8rem; color: #7b8ba3; display: flex; gap: 12px; margin-top: 4px; }
+        .status-success { color: #1e9c50; background: #e0f5e9; padding: 0.2rem 0.8rem; border-radius: 30px; font-size: 0.7rem; font-weight: 600; display: inline-block; }
+        .transaction-amount { font-weight: 700; font-size: 1.25rem; }
+        .amount-positive { color: #1e9c50; }
+        .amount-negative { color: #c83a3a; }
+        .quick-actions { display: flex; gap: 1.2rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+        .quick-action-card { flex: 1 1 140px; background: white; border-radius: 28px; padding: 1.2rem 0.5rem; text-align: center; box-shadow: 0 5px 12px rgba(0,0,0,0.02); border: 1px solid #e6ecf3; transition: all 0.2s; text-decoration: none; color: #1f3b5c; }
+        .quick-action-card:hover { border-color: #b4c8e0; background: #f9fcff; }
+        .quick-action-card i { font-size: 1.8rem; color: #0a4b7a; margin-bottom: 0.3rem; }
+        .quick-action-card span { display: block; font-weight: 600; font-size: 1rem; }
+        .services-grid { background: white; border-radius: 32px; padding: 1.8rem 1.2rem; border: 1px solid #eef3f9; margin-bottom: 2.2rem; }
+        .percent-badge { background: linear-gradient(145deg, #fef5e7, #ffe6c9); color: #b45b0a; padding: 0.6rem 1.2rem; border-radius: 40px; display: inline-block; font-weight: 700; margin-bottom: 1.5rem; font-size: 1.2rem; border: 1px solid #ffd7a5; }
+        .percent-badge i { margin-right: 6px; color: #c46f1e; }
+        .service-icons { display: flex; flex-wrap: wrap; gap: 1.2rem 1.8rem; justify-content: flex-start; }
+        .service-item { display: flex; flex-direction: column; align-items: center; min-width: 70px; font-size: 0.85rem; font-weight: 500; color: #2d4b6c; }
+        .service-item i { font-size: 1.8rem; background: #f0f6fd; padding: 0.7rem; border-radius: 30px; width: 3.2rem; height: 3.2rem; display: flex; align-items: center; justify-content: center; color: #0f4975; margin-bottom: 6px; transition: 0.2s; }
+        .service-item:hover i { background: #ddeaff; }
+        .more-icon { font-weight: 700; font-size: 1.6rem; line-height: 1; }
+        .challenge-card { background: linear-gradient(115deg, #f0f7ff, #ffffff); border-radius: 28px; padding: 1.8rem 2rem; border: 1px solid #d9e5f2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; }
+        .challenge-text h4 { font-size: 1.7rem; font-weight: 700; color: #123456; margin-bottom: 0.2rem; }
+        .challenge-text p { color: #446688; font-weight: 500; }
+        .challenge-text small { color: #6d8eb0; display: block; margin-top: 0.3rem; font-style: italic; }
+        .challenge-badge { background: #0a4b7a; color: white; border-radius: 60px; padding: 0.6rem 1.8rem; font-weight: 600; font-size: 1.2rem; border: 2px solid white; box-shadow: 0 4px 10px rgba(10,75,122,0.2); }
+        .bottom-nav { background: white; border-radius: 40px; padding: 0.8rem 1.2rem; display: flex; justify-content: space-around; box-shadow: 0 5px 20px rgba(0,0,0,0.03); border: 1px solid #e4ecf5; margin: 2rem 0 1rem; }
+        .bottom-nav-item { text-align: center; color: #556b82; text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: color 0.2s; padding: 0.3rem 0.5rem; border-radius: 40px; }
+        .bottom-nav-item i { font-size: 1.4rem; display: block; margin: 0 auto 4px; color: #356f9c; }
+        .bottom-nav-item:hover { color: #0a4b7a; background: #eef5fd; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); align-items: center; justify-content: center; }
+        .modal.show { display: flex; }
+        .modal-content { background: white; border-radius: 32px; padding: 2rem; max-width: 400px; width: 90%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid #eef2f6; position: relative; animation: modalFadeIn 0.2s; }
+        @keyframes modalFadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .close-modal { position: absolute; top: 1.2rem; right: 1.5rem; font-size: 1.8rem; font-weight: 300; color: #7b8ba3; cursor: pointer; transition: color 0.2s; line-height: 1; }
+        .close-modal:hover { color: #0a1c2f; }
+        .modal-body { margin-top: 0.5rem; }
+        .modal-option { background: #f8fafc; border: 1px solid #e6ecf3; border-radius: 20px; padding: 1.2rem; margin: 1rem 0; text-align: center; font-weight: 600; color: #0a4b7a; cursor: pointer; transition: all 0.2s; }
+        .modal-option:hover { background: #e4eef9; border-color: #b4c8e0; }
+        .modal-message { background: #f0f7ff; border-radius: 20px; padding: 1.5rem; margin: 1.5rem 0; text-align: center; color: #0a2b44; border: 1px solid #d9e5f2; }
+        .crypto-address { font-family: monospace; background: #e4eef9; padding: 0.8rem; border-radius: 16px; font-size: 1rem; word-break: break-all; margin: 0.5rem 0; }
+        .back-btn { background: transparent; border: 2px solid #0a4b7a; color: #0a4b7a; padding: 0.7rem 1.5rem; border-radius: 40px; font-weight: 600; cursor: pointer; transition: all 0.2s; width: 100%; margin-top: 0.5rem; }
+        .back-btn:hover { background: #0a4b7a; color: white; }
+        footer { background-color: #1f2e3a; color: #cfddee; padding: 3rem 0 1.5rem; margin-top: 2rem; }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; margin-bottom: 2rem; }
+        .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+        .footer-links a { color: #cfddee; text-decoration: none; }
+        .footer-links a:hover { color: white; }
+        .copyright { text-align: center; padding-top: 2rem; border-top: 1px solid #3a4c5c; font-size: 0.9rem; }
+        @media (max-width: 768px) { .nav-menu { display: none; } .hamburger { display: block; } }
+        @media (max-width: 600px) { .balance-card { flex-direction: column; align-items: start; gap: 1rem; } .quick-actions { flex-direction: column; } .bottom-nav { flex-wrap: wrap; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="star-icon">★</span> SF·Bank
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Checking</a></li>
+                    <li><a href="#">Savings</a></li>
+                    <li><a href="#">Lending</a></li>
+                    <li><a href="#">Rates</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="withdrawal.html">Withdraw</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="#"><i class="far fa-user-circle"></i> John</a></li>
+                    <li><a href="#" class="btn">Logout</a></li>
+                </ul>
+                <button class="hamburger" id="hamburgerBtn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="close-btn" id="closeMenuBtn">&times;</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">Checking</a></li>
+            <li><a href="#">Savings</a></li>
+            <li><a href="#">Lending</a></li>
+            <li><a href="#">Rates</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="withdrawal.html">Withdraw</a></li>
+            <li><a href="history.html">History</a></li>
+        </ul>
+        <div class="user-row">
+            <i class="far fa-user-circle"></i>
+            <span>John Doe</span>
+        </div>
+        <button class="logout-btn" onclick="window.location.href='#';">Logout</button>
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+
+    <main class="dashboard">
+    <div class="container">
+        <!-- balance card -->
+        <div class="balance-card">
+            <div class="balance-info">
+                <h2>Hulu subscription <i class="far fa-eye" id="toggle-balance" style="margin-left: 8px; opacity: 0.6;"></i></h2>
+                <div class="balance-amount">
+                    <span id="balance-value">$14.99</span> <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+                </div>
+            </div>
+            <button class="add-money-btn" id="addMoneyBtn"><i class="fas fa-cog"></i> Manage plan</button>
+        </div>
+
+        <!-- subscription details -->
+        <div class="history-header">
+            <h3>Your Hulu plan</h3>
+            <a href="#">Details <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="transaction-list">
+            <div class="transaction-item">
+                <div class="transaction-desc">
+                    <span class="transaction-title"><i class="fab fa-hulu" style="color: #1ce783; margin-right: 6px;"></i> Hulu (No Ads)</span>
+                    <div class="transaction-meta">
+                        <span>Next bill: Apr 22, 2025</span>
+                        <span class="status-success">Active</span>
+                    </div>
+                </div>
+                <div class="transaction-amount amount-negative">$14.99</div>
+            </div>
+            <div class="transaction-item">
+                <div class="transaction-desc">
+                    <span class="transaction-title">Add-ons</span>
+                    <div class="transaction-meta">
+                        <span>None</span>
+                        <span class="status-success">-</span>
+                    </div>
+                </div>
+                <div class="transaction-amount amount-positive">$0.00</div>
+            </div>
+        </div>
+
+        <!-- quick actions -->
+        <div class="quick-actions">
+            <a href="#" class="quick-action-card" id="changePlan"><i class="fas fa-exchange-alt"></i><span>Change plan</span></a>
+            <a href="#" class="quick-action-card" id="addLive"><i class="fas fa-tv"></i><span>Add Live TV</span></a>
+            <a href="#" class="quick-action-card" id="cancelSub"><i class="fas fa-ban"></i><span>Cancel</span></a>
+        </div>
+
+        <!-- features grid -->
+        <div class="services-grid">
+            <div class="percent-badge"><i class="fas fa-star"></i> Hulu features</div>
+            <div class="service-icons">
+                <div class="service-item"><i class="fas fa-film"></i><span>Originals</span></div>
+                <div class="service-item"><i class="fas fa-clock"></i><span>Next day TV</span></div>
+                <div class="service-item"><i class="fas fa-download"></i><span>Downloads</span></div>
+                <div class="service-item"><i class="fas fa-users"></i><span>6 profiles</span></div>
+                <div class="service-item"><i class="fas fa-ad"></i><span>No ads</span></div>
+                <div class="service-item"><i class="fas fa-ellipsis-h more-icon"></i><span>More</span></div>
+            </div>
+        </div>
+
+        <!-- promotion card -->
+        <div class="challenge-card">
+            <div class="challenge-text">
+                <h4>Upgrade to Hulu + Live TV</h4>
+                <p>$69.99/month · 75+ channels</p>
+                <small>Includes Disney+ and ESPN+</small>
+            </div>
+            <div class="challenge-badge"><i class="fas fa-gift"></i> $69.99</div>
+        </div>
+
+        <!-- bottom navigation (same) -->
+        <div class="bottom-nav">...</div>
+    </div>
+</main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <a href="index.html" style="color: white; background: none; -webkit-background-clip: unset; background-clip: unset; color: #fff;">SF·BANK</a>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Locations</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 SF·BANK. All rights reserved. Member FDIC. Equal Housing Lender.  <i class="fas fa-dollar-sign" style="margin-left: 6px;"></i> USD balances</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- modal -->
+    <div id="addMoneyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Toggle balance
+            const balanceSpan = document.getElementById('balance-value');
+            const eyeIcon = document.getElementById('toggle-balance');
+            let isBalanceVisible = true;
+            const originalBalance = balanceSpan.innerText;
+            eyeIcon.addEventListener('click', function() {
+                if (isBalanceVisible) balanceSpan.innerText = '****';
+                else balanceSpan.innerText = originalBalance;
+                isBalanceVisible = !isBalanceVisible;
+            });
+
+            // Modal elements
+            const modal = document.getElementById('addMoneyModal');
+            const modalBody = document.getElementById('modalBody');
+            const manageBtn = document.getElementById('addMoneyBtn');
+            const closeModalBtn = document.querySelector('.close-modal');
+
+            const changePlanBtn = document.getElementById('changePlan');
+            const addExtraBtn = document.getElementById('addExtra');
+            const cancelBtn = document.getElementById('cancelSub');
+
+            function showModalContent(html) {
+                modalBody.innerHTML = html;
+                modal.classList.add('show');
+            }
+
+            function showMainOptions() {
+                const html = `
+                    <h3 style="font-size:1.6rem; font-weight:600; color:#0a2b44; margin-bottom:1rem;">Manage Netflix</h3>
+                    <div class="modal-option" id="optChange"><i class="fas fa-exchange-alt" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>Change plan</div>
+                    <div class="modal-option" id="optExtra"><i class="fas fa-user-plus" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>Add extra member</div>
+                    <div class="modal-option" id="optCancel"><i class="fas fa-ban" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>Cancel subscription</div>
+                `;
+                showModalContent(html);
+                document.getElementById('optChange').addEventListener('click', showChange);
+                document.getElementById('optExtra').addEventListener('click', showExtra);
+                document.getElementById('optCancel').addEventListener('click', showCancel);
+            }
+
+            function showChange() {
+                showModalContent(`
+                    <h3 style="font-size:1.6rem; font-weight:600; color:#0a2b44; margin-bottom:0.5rem;">Change plan</h3>
+                    <div class="modal-message"><i class="fas fa-exchange-alt" style="font-size:2.5rem; color:#0a4b7a;"></i><p style="margin:0.8rem 0;">Standard with ads: $6.99<br>Standard: $15.49<br>Premium: $22.99</p></div>
+                    <button class="back-btn" id="backToMain">Back</button>
+                `);
+                document.getElementById('backToMain').addEventListener('click', showMainOptions);
+            }
+            function showExtra() {
+                showModalContent(`
+                    <h3 style="font-size:1.6rem; font-weight:600; color:#0a2b44; margin-bottom:0.5rem;">Add extra member</h3>
+                    <div class="modal-message"><i class="fas fa-user-plus" style="font-size:2.5rem; color:#0a4b7a;"></i><p>Invite a friend outside your household for $3.99/month each.</p></div>
+                    <button class="back-btn" id="backToMain">Back</button>
+                `);
+                document.getElementById('backToMain').addEventListener('click', showMainOptions);
+            }
+            function showCancel() {
+                showModalContent(`
+                    <h3 style="font-size:1.6rem; font-weight:600; color:#0a2b44; margin-bottom:0.5rem;">Cancel Netflix</h3>
+                    <div class="modal-message"><i class="fas fa-exclamation-triangle" style="font-size:2.5rem; color:#c83a3a;"></i><p>Your subscription will end on Apr 18, 2025.</p></div>
+                    <button class="back-btn" id="backToMain">Back</button>
+                `);
+                document.getElementById('backToMain').addEventListener('click', showMainOptions);
+            }
+
+            manageBtn.addEventListener('click', showMainOptions);
+            if (changePlanBtn) changePlanBtn.addEventListener('click', e => { e.preventDefault(); showChange(); });
+            if (addExtraBtn) addExtraBtn.addEventListener('click', e => { e.preventDefault(); showExtra(); });
+            if (cancelBtn) cancelBtn.addEventListener('click', e => { e.preventDefault(); showCancel(); });
+
+            closeModalBtn.addEventListener('click', () => modal.classList.remove('show'));
+            window.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+            window.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show'); });
+
+            // Mobile menu
+            const hamburger = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('menuOverlay');
+            const closeBtn = document.getElementById('closeMenuBtn');
+            function openMenu() { mobileMenu.classList.add('open'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+            function closeMenu() { mobileMenu.classList.remove('open'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+            if (hamburger) hamburger.addEventListener('click', openMenu);
+            if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if (overlay) overlay.addEventListener('click', closeMenu);
+            mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+            window.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu(); });
+        })();
+    </script>
+</body>
+</html>

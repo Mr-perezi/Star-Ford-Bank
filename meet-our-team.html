@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Our Team | SF-Bank</title>
+    <!-- Font Awesome (optional, for social icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* === EXACT same base styles from about.html (and index) === */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Segoe UI',sans-serif; line-height:1.6; color:#333; background:#f8fafc; }
+        .container { width:90%; max-width:1200px; margin:0 auto; padding:0 15px; }
+        .btn { display:inline-block; background:#0a4b7a; color:white; padding:10px 24px; border-radius:5px; text-decoration:none; font-weight:600; transition:background 0.3s; border:none; cursor:pointer; }
+        .btn:hover { background:#0e5f9e; }
+        .btn-outline { background:transparent; border:2px solid #0a4b7a; color:#0a4b7a; }
+        .btn-outline:hover { background:#0a4b7a; color:white; }
+        .section-title { font-size:2rem; color:#0a4b7a; margin-bottom:1rem; text-align:center; }
+        .section-subtitle { text-align:center; color:#555; max-width:700px; margin:0 auto 3rem auto; }
+        header { background:white; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
+        nav { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; }
+        .logo a { display:flex; align-items:center; gap:8px; font-size:2.8rem; font-weight:700; text-decoration:none; color:#339e57; background:linear-gradient(135deg,#839ab7,#d1c8b5,#5947aa); -webkit-background-clip:text; background-clip:text; transition:text-shadow 1.3s; }
+        .logo a:hover { text-shadow:0 0 15px rgb(55,61,239),0 0 30px rgba(245,217,183,0.9),0 0 45px rgba(171,217,148,0.7),0 0 60px rgba(246,237,187,0.5); }
+        .star-icon { font-size:2.2rem; line-height:2; filter:drop-shadow(0 0 8px rgb(11,25,158)); }
+        .nav-menu { display:flex; list-style:none; gap:2rem; align-items:center; }
+        .nav-menu a { text-decoration:none; color:#333; font-weight:500; transition:color 0.3s; }
+        .nav-menu a:hover, .nav-menu a.active { color:#0a4b7a; }
+        .nav-menu .btn { color:white; padding:8px 20px; }
+        /* page content */
+        .page-content { padding:4rem 0; }
+        .content-card { background:white; border-radius:10px; padding:2rem; box-shadow:0 5px 15px rgba(0,0,0,0.05); border:1px solid #eaeef2; margin-bottom:2rem; }
+        .content-card h2 { color:#0a4b7a; margin-bottom:1rem; }
+        footer { background:#1f2e3a; color:#cfddee; padding:3rem 0 1.5rem; }
+        .footer-content { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; margin-bottom:2rem; }
+        .footer-links { display:flex; gap:2rem; list-style:none; flex-wrap:wrap; }
+        .footer-links a { color:#cfddee; text-decoration:none; }
+        .footer-links a:hover { color:white; }
+        .copyright { text-align:center; padding-top:2rem; border-top:1px solid #3a4c5c; font-size:0.9rem; }
+
+        /* === Additional styles for TEAM page === */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .team-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid #edf2f9;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            padding: 2rem 1.5rem 1.8rem;
+        }
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(0,40,70,0.08);
+            border-color: #cbdae9;
+        }
+        .team-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e6f0fa;
+            margin: 0 auto 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #0a4b7a;
+            border: 4px solid white;
+            box-shadow: 0 6px 14px rgba(0,60,120,0.1);
+        }
+        .team-photo i {
+            font-size: 3.5rem;
+            color: #2a5f8a;
+        }
+        .team-card h3 {
+            font-size: 1.6rem;
+            color: #0a2b4a;
+            margin-bottom: 0.2rem;
+        }
+        .team-title {
+            font-weight: 600;
+            color: #4477aa;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .team-bio {
+            color: #4f6072;
+            font-size: 0.95rem;
+            margin: 0.8rem 0 1.5rem;
+            padding: 0 0.5rem;
+        }
+        .team-social {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            border-top: 1px solid #e2ecf7;
+            padding-top: 1.2rem;
+        }
+        .team-social a {
+            color: #5982a8;
+            font-size: 1.3rem;
+            transition: color 0.2s;
+        }
+        .team-social a:hover {
+            color: #0a4b7a;
+        }
+        .back-link {
+            margin: 1.5rem 0 0;
+            display: inline-block;
+        }
+        @media (max-width:600px) {
+            .team-grid { gap: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="star-icon">★</span> SF-Bank
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="checking.html">Checking</a></li>
+                    <li><a href="saving.html">Savings</a></li>
+                    <li><a href="lending.html">Lending</a></li>
+                    <li><a href="rates.html">Rates</a></li>
+                    <li><a href="Register.html" class="btn">Register</a></li>
+                    <li><a href="Login.html" class="btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-content">
+            <div class="container">
+                <!-- breadcrumb / back to about (optional) -->
+                <p style="margin-bottom: 1rem;">
+                    <a href="about.html" class="btn-outline btn" style="padding:6px 18px;"><i class="fas fa-arrow-left"></i> Back to About</a>
+                </p>
+
+                <h1 class="section-title">Meet Our Team</h1>
+                <p class="section-subtitle">Experienced leaders dedicated to your financial well‑being.</p>
+
+                <!-- Team Grid -->
+                <div class="team-grid">
+                    <!-- Member 1 -->
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user-tie"></i> <!-- placeholder icon, replace with actual photo if needed -->
+                        </div>
+                        <h3>Michael Chen</h3>
+                        <div class="team-title">Chief Executive Officer</div>
+                        <div class="team-bio">Michael has led SF-Bank for over a decade, focusing on community growth and digital innovation. He serves on the board of the Connecticut Bankers Association.</div>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3>Elena Rodriguez</h3>
+                        <div class="team-title">President & COO</div>
+                        <div class="team-bio">Elena brings 20 years of operational excellence. She champions our “customer first” culture and oversees all branch experiences.</div>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>David Okafor</h3>
+                        <div class="team-title">Chief Financial Officer</div>
+                        <div class="team-bio">David ensures the bank’s strong capital position and risk management. Previously a senior auditor at a top‑four firm.</div>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 4 -->
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Linda Park</h3>
+                        <div class="team-title">Chief Technology Officer</div>
+                        <div class="team-bio">Linda drives our digital banking transformation. She leads the team behind our highly rated mobile app and online security.</div>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 5 -->
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <h3>James Williams</h3>
+                        <div class="team-title">Head of Commercial Lending</div>
+                        <div class="team-bio">James has financed local businesses for over 25 years. He believes in building relationships, not just deals.</div>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 6 -->
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>Sophia Ahmed</h3>
+                        <div class="team-title">Chief Risk Officer</div>
+                        <div class="team-bio">Sophia oversees compliance and risk. She previously worked with the OCC and brings a balanced approach to regulation.</div>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional info / call to action -->
+                <div class="content-card" style="margin-top: 2.5rem; text-align: center;">
+                    <h2>Connect with our leadership</h2>
+                    <p style="margin-bottom: 1.5rem;">Our team is always happy to hear from customers and community members. Reach out to any of our executives or the board.</p>
+                    <a href="contact.html" class="btn">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <a href="index.html" style="color: white;">SF-BANK</a>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="security.html">Security</a></li>
+                    <li><a href="location.html">Locations</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 SF-BANK. All rights reserved. Member FDIC. Equal Housing Lender.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -3,336 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STAR FORD  Bank - Personal Banking</title>
+    <title>Security Verification | SF-Bank</title>
     <style>
-        /* === Modern CSS Reset & Base Styles === */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* === Copy all styles from index.html exactly (including header/footer) === */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Segoe UI',sans-serif; line-height:1.6; color:#333; background:#f8fafc; }
+        .container { width:90%; max-width:1200px; margin:0 auto; padding:0 15px; }
+        .btn { display:inline-block; background:#0a4b7a; color:white; padding:10px 24px; border-radius:5px; text-decoration:none; font-weight:600; transition:background 0.3s; border:none; cursor:pointer; }
+        .btn:hover { background:#0e5f9e; }
+        .btn-outline { background:transparent; border:2px solid #0a4b7a; color:#0a4b7a; }
+        .btn-outline:hover { background:#0a4b7a; color:white; }
+        .section-title { font-size:2rem; color:#0a4b7a; margin-bottom:1rem; text-align:center; }
+        .section-subtitle { text-align:center; color:#555; max-width:700px; margin:0 auto 3rem auto; }
+        header { background:white; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
+        nav { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; }
+        .logo a { display:flex; align-items:center; gap:8px; font-size:2.8rem; font-weight:700; text-decoration:none; color:#339e57; background:linear-gradient(135deg,#839ab7,#d1c8b5,#5947aa); -webkit-background-clip:text; background-clip:text; transition:text-shadow 1.3s; }
+        .logo a:hover { text-shadow:0 0 15px rgb(55,61,239),0 0 30px rgba(245,217,183,0.9),0 0 45px rgba(171,217,148,0.7),0 0 60px rgba(246,237,187,0.5); }
+        .star-icon { font-size:2.2rem; line-height:2; filter:drop-shadow(0 0 8px rgb(11,25,158)); }
+        .nav-menu { display:flex; list-style:none; gap:2rem; align-items:center; }
+        .nav-menu a { text-decoration:none; color:#333; font-weight:500; transition:color 0.3s; }
+        .nav-menu a:hover, .nav-menu a.active { color:#0a4b7a; }
+        .nav-menu .btn { color:white; padding:8px 20px; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8fafc;
-        }
-
-        /* === Reusable Utility Classes === */
-        .container {
-            width: 90%;
-            max-width: 1200px;
+        /* Page-specific styles for verification */
+        .page-content { padding:4rem 0; min-height:60vh; }
+        .verify-card {
+            max-width: 550px;
             margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: #0a4b7a;
-            color: white;
-            padding: 10px 24px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background-color 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background-color: #0e5f9e;
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid #0a4b7a;
-            color: #0a4b7a;
-        }
-
-        .btn-outline:hover {
-            background-color: #0a4b7a;
-            color: white;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            color: #0a4b7a;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: #555;
-            max-width: 700px;
-            margin: 0 auto 3rem auto;
-        }
-
-        /* === Header & Navigation === */
-        header {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-        }
-
-        /* Updated Logo CSS with Ultra View Effect */
-.logo a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 2.8rem;
-    font-weight: 700;
-    text-decoration: none;
-    color: #339e57; /* Base color becomes white to let the gradient and glow shine */
-    background: linear-gradient(135deg, #839ab7, #d1c8b5, #5947aa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    text-wrap: inherit;
-    transition: text-shadow 1.3s ease;
-}
-
-.logo a:hover {
-    text-shadow: 
-        0 0 15px rgb(55, 61, 239),
-        0 0 30px rgba(245, 217, 183, 0.9),
-        0 0 45px rgba(171, 217, 148, 0.7),
-        0 0 60px rgba(246, 237, 187, 0.5);
-}
-
-.star-icon {
-    font-size: 2.2rem; /* Slightly larger star for emphasis */
-    line-height: 2;
-    filter: drop-shadow(0 0 8px rgb(11, 25, 158));
-}
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-menu a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-menu a:hover, .nav-menu a.active {
-            color: #0a4b7a;
-        }
-
-        .nav-menu .btn {
-            color: white;
-            padding: 8px 20px;
-        }
-
-        /* === Hero Section === */
-        .hero {
-            background: linear-gradient(135deg, #e6f0f9 0%, #ffffff 100%);
-            padding: 4rem 0;
-        }
-
-        .hero-content {
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-        }
-
-        .hero-text {
-            flex: 1;
-        }
-        .bank-load {
-            height: 350px;
-        }
-
-        .hero-text h1 {
-            font-size: 2.5rem;
-            color: #0a4b7a;
-            margin-bottom: 1rem;
-        }
-
-        .hero-text p {
-            font-size: 1.2rem;
-            color: #444;
-            margin-bottom: 2rem;
-        }
-
-        .hero-image {
-            background-image: url("/static/logo.avif");
-            flex: 1;
-            text-align: center;
-        }
-
-        /* === Products Grid Section === */
-        .products {
-            padding: 4rem 0;
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .product-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 1.8rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: 1px solid #eaeef2;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .product-icon {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
-        }
-
-        .product-card h3 {
-            color: #0a4b7a;
-            margin-bottom: 0.8rem;
-            font-size: 1.4rem;
-        }
-
-        .product-card p {
-            color: #555;
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-
-        .card-link {
-            text-decoration: none;
-            font-weight: 600;
-            color: #0a4b7a;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .card-link:hover {
-            text-decoration: underline;
-        }
-
-        /* === Features Section (Online & Mobile Banking) === */
-        .features {
-            background-color: #eef3f8;
-            padding: 4rem 0;
-        }
-
-        .features-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 3rem;
-            margin-top: 2rem;
-        }
-
-        .feature-item {
             background: white;
-            padding: 2.5rem;
             border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eaeef2;
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
-
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-item h3 {
+        .code-display {
+            background: #f0f4f8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+            border: 1px dashed #0a4b7a;
             color: #0a4b7a;
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
+            font-weight: bold;
         }
-
-        .feature-item p {
-            color: #555;
-            margin-bottom: 2rem;
+        .code-display span {
+            display: block;
+            line-height: 1.4;
         }
-
-        .feature-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
+        .input-group {
+            margin: 2rem 0 1.5rem;
         }
-
-        /* === Footer === */
-        footer {
-            background-color: #1f2e3a;
-            color: #cfddee;
-            padding: 3rem 0 1.5rem;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: #cfddee;
-            text-decoration: none;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        .copyright {
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
             text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid #3a4c5c;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            transition: border 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #0a4b7a;
+            outline: none;
+        }
+        .message {
+            margin-top: 1.5rem;
+            font-weight: 600;
+            min-height: 2rem;
+        }
+        .success { color: #2e7d32; }
+        .error { color: #c62828; }
+        .refresh-btn {
+            background: none;
+            border: none;
+            color: #0a4b7a;
             font-size: 0.9rem;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .refresh-btn:hover {
+            color: #0e5f9e;
         }
 
-        /* === Responsive Design === */
-        @media (max-width: 768px) {
-            .hero-content {
-                flex-direction: column;
-                text-align: center;
-            }
+        footer { background:#1f2e3a; color:#cfddee; padding:3rem 0 1.5rem; }
+        .footer-content { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; margin-bottom:2rem; }
+        .footer-links { display:flex; gap:2rem; list-style:none; flex-wrap:wrap; }
+        .footer-links a { color:#cfddee; text-decoration:none; }
+        .footer-links a:hover { color:white; }
+        .copyright { text-align:center; padding-top:2rem; border-top:1px solid #3a4c5c; font-size:0.9rem; }
 
-            .nav-menu {
-                gap: 1rem;
-            }
-
-            .features-container {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                text-align: center;
-            }
+        @media (max-width:768px) {
+            .nav-menu { gap:1rem; flex-wrap:wrap; justify-content:center; }
+            .verify-card { padding:1.5rem; }
+            .code-display { font-size:1.8rem; }
         }
     </style>
 </head>
@@ -340,14 +107,13 @@
     <header>
         <div class="container">
             <nav>
-                <!-- Updated Logo HTML -->
-<div class="logo">
-    <a href="index.html">
-        <span class="star-icon">★</span> SF-Bank
-    </a>
-</div>
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="star-icon">★</span> SF-Bank
+                    </a>
+                </div>
                 <ul class="nav-menu">
-                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="Home.html">Home</a></li>
                     <li><a href="checking.html">Checking</a></li>
                     <li><a href="saving.html">Savings</a></li>
                     <li><a href="lending.html">Lending</a></li>
@@ -360,141 +126,28 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <h1>Personal Banking Solutions from SF-BANK</h1>
-                    <p>Find the right account for your needs from our wide selection of Personal Banking products! Our friendly, knowledgeable staff are here to help.</p>
-                    <a href="schedule.html" class="btn">Schedule an appointment →</a>
-                </div>
-                <div>
-                    <img class="bank-load" src="static/bank-load.png" alt="">
-                </div>
-            </div>
-        </section>
-
-        <!-- Products Grid Section -->
-        <section class="products">
+        <section class="page-content">
             <div class="container">
-                <h2 class="section-title">Personal deposit and lending products</h2>
-                <p class="section-subtitle">From a top Connecticut bank with 150 years of foundation, responsible banking, and a drive to innovate.</p>
-                
-                <div class="products-grid">
-                    <!-- Checking -->
-                    <div class="product-card">
-                        <div class="product-icon">💳</div>
-                        <h3>Checking</h3>
-                        <p>Maximize your money and get great services with our Checking accounts!</p>
-                        <a href="#" class="card-link">Explore Checking →</a>
+                <div class="verify-card">
+                    <!-- Main heading exactly as in the screenshot -->
+                    <h1 class="section-title">SF-BANK</h1>
+                    <p class="section-subtitle" style="margin-bottom:1rem;">Please confirm you are not a robot by entering the generated code below. This security verification step ensures safe access to your SF-BANK account.</p>
+
+                    <!-- Dynamic code display area -->
+                    <div class="code-display">
+                        <span id="codePart1">YBNL04</span>
+                        <span id="codePart2">VHYCGO</span>
                     </div>
 
-                    <!-- Savings -->
-                    <div class="product-card">
-                        <div class="product-icon">💰</div>
-                        <h3>Savings</h3>
-                        <p>Whether for a rainy day, school, or retirement—we've got accounts with rates you'll enjoy.</p>
-                        <a href="#" class="card-link">Get Ascend Bank Savings →</a>
+                    <!-- Input field and verify button -->
+                    <div class="input-group">
+                        <input type="text" id="verifyInput" placeholder="Enter the code exactly as shown" autocomplete="off">
                     </div>
+                    <button class="btn" id="verifyBtn">Verify Code</button>
+                    <button class="refresh-btn" id="refreshBtn">⟳ Generate new code</button>
 
-                    <!-- CD -->
-                    <div class="product-card">
-                        <div class="product-icon">📜</div>
-                        <h3>Certificate of Deposit</h3>
-                        <p>Earn a great fixed interest rate over a specific period to reach your financial goals.</p>
-                        <a href="#" class="card-link">Explore CDs →</a>
-                    </div>
-
-                    <!-- IRA -->
-                    <div class="product-card">
-                        <div class="product-icon">🏛️</div>
-                        <h3>IRA</h3>
-                        <p>Take advantage of tax savings and prepare for retirement with an individual retirement account.</p>
-                        <a href="#" class="card-link">Learn About IRAs →</a>
-                    </div>
-
-                    <!-- HSA -->
-                    <div class="product-card">
-                        <div class="product-icon">⚕️</div>
-                        <h3>HSA</h3>
-                        <p>Be prepared for future medical expenses with a Health Savings Account.</p>
-                        <a href="#" class="card-link">Explore HSAs →</a>
-                    </div>
-
-                    <!-- Debit Card -->
-                    <div class="product-card">
-                        <div class="product-icon">💳</div>
-                        <h3>Debit Card</h3>
-                        <p>All Checking account holders get a VISA debit card with access to Ascend Bank Rewards.</p>
-                        <a href="#" class="card-link">Learn About Debit →</a>
-                    </div>
-
-                    <!-- Deposit Rates -->
-                    <div class="product-card">
-                        <div class="product-icon">📈</div>
-                        <h3>Deposit Rates</h3>
-                        <p>Competitive rates on Checking, Savings, Money Market, and CDs.</p>
-                        <a href="#" class="card-link">See Our Deposit Rates →</a>
-                    </div>
-
-                    <!-- Home Lending & Mortgages -->
-                    <div class="product-card">
-                        <div class="product-icon">🏠</div>
-                        <h3>Mortgages</h3>
-                        <p>Turn dreams into reality with prompt, efficient service from local lending experts.</p>
-                        <a href="#" class="card-link">Explore Mortgage Options →</a>
-                    </div>
-
-                    <!-- Home Equity -->
-                    <div class="product-card">
-                        <div class="product-icon">🔑</div>
-                        <h3>Home Equity</h3>
-                        <p>Great for home updates, a vacation, or a quick source of funds.</p>
-                        <a href="#" class="card-link">Learn About Home Equity →</a>
-                    </div>
-
-                    <!-- Personal Loans -->
-                    <div class="product-card">
-                        <div class="product-icon">💵</div>
-                        <h3>Personal Loans</h3>
-                        <p>Designed to work for you when you need additional funds.</p>
-                        <a href="#" class="card-link">See Personal Loans →</a>
-                    </div>
-
-                    <!-- Lending Rates -->
-                    <div class="product-card">
-                        <div class="product-icon">📊</div>
-                        <h3>Lending Rates</h3>
-                        <p>Great, competitive rates with the flexibility to suit your needs.</p>
-                        <a href="#" class="card-link">Explore Lending Rates →</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Features: Online & Mobile Banking -->
-        <section class="features">
-            <div class="container">
-                <div class="features-container">
-                    <!-- Online Banking -->
-                    <div class="feature-item">
-                        <div class="feature-icon">💻</div>
-                        <h3>Online Banking Where You Are</h3>
-                        <p>Open an account, add new services, speak to someone who can help, or access a variety of helpful financial tools and resources.</p>
-                        <div class="feature-actions">
-                            <a href="#" class="btn">Visit Self Service Center</a>
-                        </div>
-                    </div>
-
-                    <!-- Mobile Banking -->
-                    <div class="feature-item">
-                        <div class="feature-icon">📱</div>
-                        <h3>Powerful Mobile Banking</h3>
-                        <p>View statements, pay bills, transfer funds, and manage transactions from anywhere, anytime with the GSB YourBank app.</p>
-                        <div class="feature-actions">
-                            <a href="#" class="btn btn-outline">Download our app</a>
-                        </div>
-                    </div>
+                    <!-- Message area for verification result -->
+                    <div id="message" class="message"></div>
                 </div>
             </div>
         </section>
@@ -504,14 +157,14 @@
         <div class="container">
             <div class="footer-content">
                 <div class="logo">
-                    <a href="index.html" style="color: white;">SF-BANK</a>
+                    <a href="Home.html" style="color: white;">SF-BANK</a>
                 </div>
                 <ul class="footer-links">
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Privacy</a></li>
-                    <li><a href="#">Security</a></li>
-                    <li><a href="#">Locations</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="security.html">Security</a></li>
+                    <li><a href="location.html">Locations</a></li>
                 </ul>
             </div>
             <div class="copyright">
@@ -519,5 +172,64 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // Function to generate a random alphanumeric string (uppercase letters + digits)
+        function generateRandomCode(length = 6) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        // Initialize or refresh codes
+        function refreshCodes() {
+            const part1 = generateRandomCode(6);
+            const part2 = generateRandomCode(6);
+            document.getElementById('codePart1').textContent = part1;
+            document.getElementById('codePart2').textContent = part2;
+            // Clear input and message
+            document.getElementById('verifyInput').value = '';
+            document.getElementById('message').innerHTML = '';
+        }
+
+        // Verify entered code
+        function verifyCode() {
+            const part1 = document.getElementById('codePart1').textContent;
+            const part2 = document.getElementById('codePart2').textContent;
+            const expectedCode = part1 + part2; // combine exactly as displayed
+            const enteredCode = document.getElementById('verifyInput').value.trim();
+
+            const messageDiv = document.getElementById('message');
+            if (enteredCode === expectedCode) {
+                messageDiv.innerHTML = '<span class="success">✓ Verification successful! Redirecting...</span>';
+                // Simulate redirect or further action (e.g., to dashboard)
+                setTimeout(() => {
+                    window.location.href = 'Home.html'; // or wherever successful verification leads
+                }, 1500);
+            } else {
+                messageDiv.innerHTML = '<span class="error">✗ Incorrect code. Please try again.</span>';
+            }
+        }
+
+        // Attach event listeners after DOM loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial codes (optional, already in HTML but we can randomize on load)
+            // Uncomment next line if you want random codes on every page load:
+            // refreshCodes();
+
+            document.getElementById('verifyBtn').addEventListener('click', verifyCode);
+            document.getElementById('refreshBtn').addEventListener('click', refreshCodes);
+
+            // Also allow Enter key in input field
+            document.getElementById('verifyInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    verifyCode();
+                }
+            });
+        });
+    </script>
 </body>
 </html>

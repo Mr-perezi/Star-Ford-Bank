@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | SF-Bank</title>
+    <style>
+        /* === Base styles from index.html (keep exactly the same) === */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Segoe UI',sans-serif; line-height:1.6; color:#333; background:#f8fafc; }
+        .container { width:90%; max-width:1200px; margin:0 auto; padding:0 15px; }
+        .btn { display:inline-block; background:#0a4b7a; color:white; padding:10px 24px; border-radius:5px; text-decoration:none; font-weight:600; transition:background 0.3s; border:none; cursor:pointer; }
+        .btn:hover { background:#0e5f9e; }
+        .btn-outline { background:transparent; border:2px solid #0a4b7a; color:#0a4b7a; }
+        .btn-outline:hover { background:#0a4b7a; color:white; }
+        .section-title { font-size:2rem; color:#0a4b7a; margin-bottom:1rem; text-align:center; }
+        .section-subtitle { text-align:center; color:#555; max-width:700px; margin:0 auto 3rem auto; }
+        header { background:white; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
+        nav { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; }
+        .logo a { display:flex; align-items:center; gap:8px; font-size:2.8rem; font-weight:700; text-decoration:none; color:#339e57; background:linear-gradient(135deg,#839ab7,#d1c8b5,#5947aa); -webkit-background-clip:text; background-clip:text; transition:text-shadow 1.3s; }
+        .logo a:hover { text-shadow:0 0 15px rgb(55,61,239),0 0 30px rgba(245,217,183,0.9),0 0 45px rgba(171,217,148,0.7),0 0 60px rgba(246,237,187,0.5); }
+        .star-icon { font-size:2.2rem; line-height:2; filter:drop-shadow(0 0 8px rgb(11,25,158)); }
+        .nav-menu { display:flex; list-style:none; gap:2rem; align-items:center; }
+        .nav-menu a { text-decoration:none; color:#333; font-weight:500; transition:color 0.3s; }
+        .nav-menu a:hover, .nav-menu a.active { color:#0a4b7a; }
+        .nav-menu .btn { color:white; padding:8px 20px; }
+
+        /* === Account page specific styles === */
+        .page-content { padding:4rem 0; }
+        .account-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eaeef2;
+        }
+        .account-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .account-header h1 {
+            color: #0a4b7a;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .account-header p {
+            color: #666;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .info-item {
+            background: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid #0a4b7a;
+        }
+        .info-item .label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #0a4b7a;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+        .info-item .value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .balance-highlight {
+            background: #e3f2fd;
+            border-left-color: #2e7d32;
+        }
+        .balance-highlight .value {
+            color: #2e7d32;
+            font-size: 1.4rem;
+        }
+        .action-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0 1.5rem;
+        }
+        .action-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #eaeef2;
+            transition: transform 0.2s;
+        }
+        .action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .action-card h3 {
+            color: #0a4b7a;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        .action-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .logout-card {
+            background: #fff4f4;
+            border-color: #ffcdd2;
+        }
+        .logout-card h3 {
+            color: #c62828;
+        }
+
+        footer { background:#1f2e3a; color:#cfddee; padding:3rem 0 1.5rem; }
+        .footer-content { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; margin-bottom:2rem; }
+        .footer-links { display:flex; gap:2rem; list-style:none; flex-wrap:wrap; }
+        .footer-links a { color:#cfddee; text-decoration:none; }
+        .footer-links a:hover { color:white; }
+        .copyright { text-align:center; padding-top:2rem; border-top:1px solid #3a4c5c; font-size:0.9rem; }
+
+        @media (max-width:768px) {
+            .nav-menu { gap:1rem; flex-wrap:wrap; justify-content:center; }
+            .account-card { padding:1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="star-icon">★</span> SF-Bank
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="checking.html">Checking</a></li>
+                    <li><a href="saving.html">Savings</a></li>
+                    <li><a href="lending.html">Lending</a></li>
+                    <li><a href="rates.html">Rates</a></li>
+                    <li><a href="Register.html" class="btn">Register</a></li>
+                    <li><a href="Login.html" class="btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-content">
+            <div class="container">
+                <div class="account-card">
+                    <div class="account-header">
+                        <h1>STAR FORD-BANK</h1>
+                        <p>Welcome back, Valued Customer</p>
+                    </div>
+
+                    <!-- Account details grid -->
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="label">Email</div>
+                            <div class="value">None</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">Phone</div>
+                            <div class="value">+08133629795</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">Account Number</div>
+                            <div class="value">30525504668</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">Status</div>
+                            <div class="value">Others</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">Account Type</div>
+                            <div class="value">Online Account</div>
+                        </div>
+                        <div class="info-item balance-highlight">
+                            <div class="label">Balance</div>
+                            <div class="value">$0.00</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">Country</div>
+                            <div class="value">Algeria</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">Gender</div>
+                            <div class="value">Male</div>
+                        </div>
+                    </div>
+
+                    <!-- Security & logout sections -->
+                    <div class="action-section">
+                        <div class="action-card">
+                            <h3>🔒 Security Settings</h3>
+                            <p>Manage your password and security preferences</p>
+                            <a href="#" class="btn btn-outline">Manage</a>
+                        </div>
+                        <div class="action-card logout-card">
+                            <h3>🚪 Logout</h3>
+                            <p>Securely sign out of your account</p>
+                            <a href="#" class="btn" style="background:#c62828;">Logout</a>
+                        </div>
+                    </div>
+
+                    <!-- Optional note: the checkboxes from the screenshot are not typical for these actions, so we use buttons -->
+                    <p style="text-align:center; color:#777; font-size:0.9rem; margin-top:1.5rem;">Choose an option above to manage your account.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <a href="index.html" style="color: white;">SF-BANK</a>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="security.html">Security</a></li>
+                    <li><a href="#">Locations</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 SF-BANK. All rights reserved. Member FDIC. Equal Housing Lender.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile | SF-Bank</title>
+    <style>
+        /* === Base styles from index.html (keep exactly the same) === */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Segoe UI',sans-serif; line-height:1.6; color:#333; background:#f8fafc; }
+        .container { width:90%; max-width:1200px; margin:0 auto; padding:0 15px; }
+        .btn { display:inline-block; background:#0a4b7a; color:white; padding:10px 24px; border-radius:5px; text-decoration:none; font-weight:600; transition:background 0.3s; border:none; cursor:pointer; }
+        .btn:hover { background:#0e5f9e; }
+        .btn-outline { background:transparent; border:2px solid #0a4b7a; color:#0a4b7a; }
+        .btn-outline:hover { background:#0a4b7a; color:white; }
+        .section-title { font-size:2rem; color:#0a4b7a; margin-bottom:1rem; text-align:center; }
+        .section-subtitle { text-align:center; color:#555; max-width:700px; margin:0 auto 3rem auto; }
+        header { background:white; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
+        nav { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; }
+        .logo a { display:flex; align-items:center; gap:8px; font-size:2.8rem; font-weight:700; text-decoration:none; color:#339e57; background:linear-gradient(135deg,#839ab7,#d1c8b5,#5947aa); -webkit-background-clip:text; background-clip:text; transition:text-shadow 1.3s; }
+        .logo a:hover { text-shadow:0 0 15px rgb(55,61,239),0 0 30px rgba(245,217,183,0.9),0 0 45px rgba(171,217,148,0.7),0 0 60px rgba(246,237,187,0.5); }
+        .star-icon { font-size:2.2rem; line-height:2; filter:drop-shadow(0 0 8px rgb(11,25,158)); }
+        .nav-menu { display:flex; list-style:none; gap:2rem; align-items:center; }
+        .nav-menu a { text-decoration:none; color:#333; font-weight:500; transition:color 0.3s; }
+        .nav-menu a:hover, .nav-menu a.active { color:#0a4b7a; }
+        .nav-menu .btn { color:white; padding:8px 20px; }
+
+        /* === Profile page specific styles === */
+        .page-content { padding:4rem 0; }
+        .profile-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eaeef2;
+        }
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eaeef2;
+        }
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .form-section h2 {
+            color: #0a4b7a;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #0a4b7a;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0a4b7a;
+            box-shadow: 0 0 0 3px rgba(10,75,122,0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .file-upload {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .file-upload input[type="file"] {
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .toggle-switch input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .action-buttons .btn {
+            min-width: 150px;
+        }
+
+        footer { background:#1f2e3a; color:#cfddee; padding:3rem 0 1.5rem; }
+        .footer-content { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; margin-bottom:2rem; }
+        .footer-links { display:flex; gap:2rem; list-style:none; flex-wrap:wrap; }
+        .footer-links a { color:#cfddee; text-decoration:none; }
+        .footer-links a:hover { color:white; }
+        .copyright { text-align:center; padding-top:2rem; border-top:1px solid #3a4c5c; font-size:0.9rem; }
+
+        @media (max-width:768px) {
+            .nav-menu { gap:1rem; flex-wrap:wrap; justify-content:center; }
+            .profile-card { padding:1.5rem; }
+            .form-row { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="star-icon">★</span> SF-Bank
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pages.html">Pages</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" class="btn">Download Pro Version</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-content">
+            <div class="container">
+                <div class="profile-card">
+                    <h1 class="section-title">Update Profile</h1>
+                    <p class="section-subtitle">Keep your information up‑to‑date to ensure secure and seamless banking.</p>
+
+                    <form action="#" method="post" enctype="multipart/form-data">
+                        <!-- Personal Information -->
+                        <div class="form-section">
+                            <h2>👤 Personal Information</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstname">First name</label>
+                                    <input type="text" id="firstname" name="firstname" placeholder="John">
+                                </div>
+                                <div class="form-group">
+                                    <label for="middlename">Middle name</label>
+                                    <input type="text" id="middlename" name="middlename" placeholder="(optional)">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastname">Last name</label>
+                                    <input type="text" id="lastname" name="lastname" placeholder="Doe">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nextofkin">Next of kin</label>
+                                    <input type="text" id="nextofkin" name="nextofkin" placeholder="Full name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="telephone">Telephone number</label>
+                                    <input type="tel" id="telephone" name="telephone" placeholder="+1 (123) 456-7890">
+                                </div>
+                                <div class="form-group">
+                                    <label for="dob">Date of birth</label>
+                                    <input type="text" id="dob" name="dob" placeholder="mm/dd/yyyy">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Details -->
+                        <div class="form-section">
+                            <h2>📋 Additional Details</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="status">Status</label>
+                                    <select id="status" name="status">
+                                        <option value="">---</option>
+                                        <option>Single</option>
+                                        <option>Married</option>
+                                        <option>Divorced</option>
+                                        <option>Widowed</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="country">Country</label>
+                                    <select id="country" name="country">
+                                        <option value="">---</option>
+                                        <option>United States</option>
+                                        <option>Canada</option>
+                                        <option>United Kingdom</option>
+                                        <option>Australia</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="currency">Currency</label>
+                                    <select id="currency" name="currency">
+                                        <option value="">---</option>
+                                        <option>USD ($)</option>
+                                        <option>EUR (€)</option>
+                                        <option>GBP (£)</option>
+                                        <option>CAD ($)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gender">Gender</label>
+                                    <select id="gender" name="gender">
+                                        <option value="">---</option>
+                                        <option>Male</option>
+                                        <option>Female</option>
+                                        <option>Other</option>
+                                        <option>Prefer not to say</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="accounttype">Account type</label>
+                                    <select id="accounttype" name="accounttype">
+                                        <option value="">---</option>
+                                        <option>Checking</option>
+                                        <option>Savings</option>
+                                        <option>Business</option>
+                                        <option>Student</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="occupation">Occupation</label>
+                                    <input type="text" id="occupation" name="occupation" placeholder="e.g., Engineer">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security & Address -->
+                        <div class="form-section">
+                            <h2>🔐 Security & Address</h2>
+                            <div class="toggle-group">
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="2fauth" name="2fauth" checked>
+                                    <label for="2fauth">2FAUTH</label>
+                                </div>
+                                <span style="color:#0a4b7a;">Disable</span>
+                            </div>
+                            <div class="form-group" style="margin-top:1rem;">
+                                <label for="2fapin">2FAUTH PIN</label>
+                                <input type="text" id="2fapin" name="2fapin" placeholder="Enter 6-digit PIN" maxlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <textarea id="address" name="address" placeholder="Street address, city, state"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="zipcode">Zip Code</label>
+                                <input type="text" id="zipcode" name="zipcode" placeholder="e.g., 12345">
+                            </div>
+                        </div>
+
+                        <!-- Profile Picture & Preferences -->
+                        <div class="form-section">
+                            <h2>🖼️ Profile & Preferences</h2>
+                            <div class="form-group">
+                                <label for="profilepic">Profile pic</label>
+                                <div class="file-upload">
+                                    <input type="file" id="profilepic" name="profilepic" accept="image/*">
+                                    <span>No file chosen</span>
+                                </div>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="rememberme" name="rememberme">
+                                <label for="rememberme">Remember Me</label>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="action-buttons">
+                            <button type="submit" class="btn">Update Profile</button>
+                            <button type="reset" class="btn btn-outline">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Partner Logos (from screenshot 9) -->
+                <div style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 2rem; margin-top: 3rem; padding: 2rem 0; border-top: 1px solid #eaeef2;">
+                    <span style="font-weight: 600; color: #0a4b7a;">LOGO</span>
+                    <span style="font-weight: 600; color: #0a4b7a;">SAMSUNG</span>
+                    <span style="font-weight: 600; color: #0a4b7a;">SoundWave</span>
+                    <span style="font-weight: 600; color: #0a4b7a;">SAMPLE COMPANY</span>
+                    <span style="font-weight: 600; color: #0a4b7a;">FRUITY PEBBLES</span>
+                    <span style="font-weight: 600; color: #0a4b7a;">INTERNATIONAL HEARTS</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <a href="index.html" style="color: white;">SF-BANK</a>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="security.html">Security</a></li>
+                    <li><a href="#">Locations</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 SF-BANK. All rights reserved. Member FDIC. Equal Housing Lender.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
